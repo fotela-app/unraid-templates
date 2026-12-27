@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>fotela</Name>
+  <Repository>ghcr.io/fotela-app/fotela:latest</Repository>
+  <Registry>https://github.com/fotela-app/fotela/pkgs/container/fotela</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/fotela-app/fotela/issues</Support>
+  <Project>https://fotela.app</Project>
+  <ReadMe>https://github.com/fotela-app/fotela/blob/main/docs/guides/unraid.md</ReadMe>
+  <Overview>A photo library for a household. Every photo stays an ordinary file, byte for byte, and what you decide about it is kept in text files beside it. Each person has an account; albums, faces, search by description, uploads from phones, import from Google Photos, and backup are included. There is no separate database to install. fotela is early: keep another copy of every photo you put in it.
+
+After the installation, open the log of the app: it has a link that sets your password.</Overview>
+  <Category>MediaServer:Photos MediaApp:Photos</Category>
+  <ExtraSearchTerms>photo photos gallery pictures heic google takeout</ExtraSearchTerms>
+  <License>AGPL-3.0-only</License>
+  <WebUI>http://[IP]:[PORT:8470]</WebUI>
+  <Icon>https://raw.githubusercontent.com/fotela-app/unraid-templates/main/icon.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <Config Name="Photos" Target="/data" Default="" Mode="rw" Description="A new, empty folder for the photo library, on one pool or one disk: for example /mnt/cache/fotela or /mnt/disk1/fotela. Not under /mnt/user: fotela refuses it. Check that the pool exists, and set the secondary storage of its share to None, so that the mover leaves it alone." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Address" Target="FOTELA_ORIGIN" Default="" Mode="" Description="How you open fotela in the browser: http://, your server's IP address, and the port below, for example http://192.168.1.20:8470. fotela answers at no other address. More than one: put a space between them." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Port" Target="8470" Default="8470" Mode="tcp" Description="The port of fotela's page. When you change it, change it in the address too." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Backup folder" Target="/backup" Default="" Mode="rw" Description="Optional. A folder on another disk or pool for backups. Set it up afterwards in fotela, in Settings, Backup, as /backup." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Photos that stay where they are" Target="/photos" Default="" Mode="ro" Description="Optional. A folder with photos you already have. fotela only reads it. Add it afterwards in fotela as an external library, as /photos." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Login name" Target="FOTELA_ADMIN" Default="admin" Mode="" Description="The login name of the first account. It counts only at the first start." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

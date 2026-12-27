@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>fotela is a photo library for a household that keeps every photo as an ordinary file. This repository holds its Unraid template, kept by the people who make fotela.</Profile>
+  <Icon>https://raw.githubusercontent.com/fotela-app/unraid-templates/main/icon.png</Icon>
+  <WebPage>https://fotela.app</WebPage>
+</CommunityApplications>
